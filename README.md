@@ -48,8 +48,8 @@ src/
 
 ## Deployment
 
-Merges to `main` deploy the generated `dist/` directory to the production
-Object Storage bucket from the `llb-rdev` runner.
+Trusted pushes to `main` deploy the generated `dist/` directory to the production
+Object Storage bucket from the dedicated site deployment runner.
 
 ## License
 

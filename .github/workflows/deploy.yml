@@ -13,7 +13,14 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, Linux, X64, llb-rdev]
+    if: >-
+      github.repository_id == '1109440448' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '6872380' &&
+      github.triggering_actor == github.actor &&
+      github.event.sender.id == 6872380 &&
+      !github.event.deleted
+    runs-on: [self-hosted, Linux, X64, site-deploy]
     timeout-minutes: 20
     environment: production
     env:
@@ -22,6 +29,8 @@ jobs:
       SCW_PROJECT_ID: ${{ vars.SCW_PROJECT_ID }}
       S3_BUCKET: ${{ vars.S3_BUCKET }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - run: nix flake check
       - run: nix run .#deploy

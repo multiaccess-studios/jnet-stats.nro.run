@@ -1,0 +1,28 @@
+name: Site checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      github.repository_id == '1109440448' &&
+      github.actor_id == '6872380' &&
+      github.triggering_actor == github.actor &&
+      github.event.sender.id == 6872380 &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.base.ref == 'main' &&
+        github.event.pull_request.head.repo.id == 1109440448 &&
+        github.event.pull_request.user.id == 6872380))
+    runs-on: [self-hosted, Linux, X64, site-ci]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: nix flake check
+      - run: nix run .#check

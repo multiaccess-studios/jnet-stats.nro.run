@@ -1,4 +1,4 @@
 self-hosted-runner:
   labels:
-    - nro-ci
-    - llb-rdev
+    - site-ci
+    - site-deploy
